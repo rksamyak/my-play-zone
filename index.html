@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PlayZone - Rent sports equipment, book indoor games, and find playing partners near your local playground." />
+  <title>PlayZone | Sports Rental & Partner Finder</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-ball"></div>
+      <p class="loader-text">PlayZone</p>
+    </div>
+  </div>
+
+  <!-- ========== TOAST NOTIFICATION ========== -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- ========== SCROLL TO TOP ========== -->
+  <button id="scrollTop" class="scroll-top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav id="navbar" class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <i class="fas fa-futbol"></i> PlayZone
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#equipment" class="nav-link">Equipment</a></li>
+        <li><a href="#indoor" class="nav-link">Indoor Games</a></li>
+        <li><a href="#partner" class="nav-link">Find Partner</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li>
+          <button class="btn-login" id="openLogin" aria-label="Open login">
+            <i class="fas fa-user"></i> Login
+          </button>
+        </li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-content reveal">
+      <span class="hero-badge"><i class="fas fa-map-marker-alt"></i> Near Your Playground</span>
+      <h1 class="hero-title">Rent Sports Equipment<br /><span class="gradient-text">Near You</span></h1>
+      <p class="hero-subtitle">Book equipment, reserve indoor games, and connect with players in your area — all in one place.</p>
+      <div class="hero-cta">
+        <a href="#equipment" class="btn btn-primary">
+          <i class="fas fa-shopping-bag"></i> Rent Now
+        </a>
+        <a href="#partner" class="btn btn-outline">
+          <i class="fas fa-users"></i> Find Players
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-target="500">0</span><span>+</span>
+          <p>Happy Players</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="20">0</span><span>+</span>
+          <p>Sports Available</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="5">0</span><span>★</span>
+          <p>Rating</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll Down</span>
+      <i class="fas fa-chevron-down bounce"></i>
+    </div>
+  </section>
+
+  <!-- ========== EQUIPMENT SECTION ========== -->
+  <section id="equipment" class="section equipment-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Outdoor Sports</span>
+        <h2 class="section-title">Sports Equipment <span class="gradient-text">Rental</span></h2>
+        <p class="section-subtitle">Top-quality gear available by the hour or day. No commitment, just play.</p>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="equipment-controls reveal">
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="equipSearch" placeholder="Search equipment..." aria-label="Search equipment" />
+        </div>
+        <div class="filter-buttons" id="equipFilters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="bat-ball">Bat & Ball</button>
+          <button class="filter-btn" data-filter="net">Net Sports</button>
+          <button class="filter-btn" data-filter="racket">Racket</button>
+        </div>
+      </div>
+
+      <!-- Equipment Cards Grid -->
+      <div class="cards-grid" id="equipmentGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== INDOOR GAMES SECTION ========== -->
+  <section id="indoor" class="section indoor-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Indoor Zone</span>
+        <h2 class="section-title">Indoor <span class="gradient-text">Games</span></h2>
+        <p class="section-subtitle">Beat the heat inside. Book your slot for premium indoor gaming experiences.</p>
+      </div>
+      <div class="cards-grid" id="indoorGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== FIND PARTNER SECTION ========== -->
+  <section id="partner" class="section partner-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Community</span>
+        <h2 class="section-title">Find a <span class="gradient-text">Playing Partner</span></h2>
+        <p class="section-subtitle">Never play alone. Connect with players who match your skill and schedule.</p>
+      </div>
+      <div class="partner-layout">
+        <!-- Partner Request Form -->
+        <div class="partner-form-wrap reveal">
+          <div class="glass-card partner-form-card">
+            <h3><i class="fas fa-search-plus"></i> Find Your Match</h3>
+            <form id="partnerForm" novalidate>
+              <div class="form-group">
+                <label for="partnerSport">Select Sport</label>
+                <select id="partnerSport" required>
+                  <option value="">-- Choose Sport --</option>
+                  <option value="Cricket">Cricket</option>
+                  <option value="Football">Football</option>
+                  <option value="Badminton">Badminton</option>
+                  <option value="Tennis">Tennis</option>
+                  <option value="Table Tennis">Table Tennis</option>
+                  <option value="Chess">Chess</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="partnerSkill">Skill Level</label>
+                <select id="partnerSkill" required>
+                  <option value="">-- Choose Level --</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                  <option value="Pro">Pro</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="partnerTime">Preferred Timing</label>
+                <select id="partnerTime" required>
+                  <option value="">-- Choose Time --</option>
+                  <option value="Morning (6AM–10AM)">Morning (6AM–10AM)</option>
+                  <option value="Afternoon (12PM–4PM)">Afternoon (12PM–4PM)</option>
+                  <option value="Evening (5PM–9PM)">Evening (5PM–9PM)</option>
+                  <option value="Weekend Only">Weekend Only</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">
+                <i class="fas fa-bolt"></i> Find Partners
+              </button>
+            </form>
+          </div>
+        </div>
+        <!-- Player Cards -->
+        <div class="player-cards-wrap">
+          <div class="player-cards-grid" id="playerGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY CHOOSE US SECTION ========== -->
+  <section id="about" class="section why-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Why Us</span>
+        <h2 class="section-title">Why Choose <span class="gradient-text">PlayZone</span></h2>
+        <p class="section-subtitle">We make sports accessible, affordable, and social for everyone.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-icon"><i class="fas fa-tag"></i></div>
+          <h3>Affordable Rentals</h3>
+          <p>Rent premium sports gear at unbeatable prices. Pay only for the time you play — no hidden fees.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon"><i class="fas fa-calendar-check"></i></div>
+          <h3>Easy Booking</h3>
+          <p>Book equipment or indoor games in seconds. Simple, fast, and hassle-free reservation system.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>Nearby Playground</h3>
+          <p>Located right next to the community playground. Walk in, pick up your gear, and start playing.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon"><i class="fas fa-users"></i></div>
+          <h3>Find Teammates</h3>
+          <p>Connect with local players who share your passion. Build your team and play together regularly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS BANNER ========== -->
+  <section class="stats-banner">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stats-item reveal">
+          <i class="fas fa-futbol"></i>
+          <span class="stat-counter" data-target="1200">0</span><span>+</span>
+          <p>Rentals Completed</p>
+        </div>
+        <div class="stats-item reveal">
+          <i class="fas fa-users"></i>
+          <span class="stat-counter" data-target="850">0</span><span>+</span>
+          <p>Registered Players</p>
+        </div>
+        <div class="stats-item reveal">
+          <i class="fas fa-gamepad"></i>
+          <span class="stat-counter" data-target="300">0</span><span>+</span>
+          <p>Indoor Sessions</p>
+        </div>
+        <div class="stats-item reveal">
+          <i class="fas fa-star"></i>
+          <span class="stat-counter" data-target="98">0</span><span>%</span>
+          <p>Satisfaction Rate</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS SECTION ========== -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Reviews</span>
+        <h2 class="section-title">What Players <span class="gradient-text">Say</span></h2>
+        <p class="section-subtitle">Real feedback from our community of sports enthusiasts.</p>
+      </div>
+      <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Get In Touch</span>
+        <h2 class="section-title">Contact <span class="gradient-text">Us</span></h2>
+        <p class="section-subtitle">Have questions? We're here to help you get on the field faster.</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-info reveal">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Location</h4>
+              <p>Near City Playground, Sports Complex Road, Bengaluru – 560001</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>Phone</h4>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email</h4>
+              <p>hello@playzone.in</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h4>Hours</h4>
+              <p>Mon–Sun: 6:00 AM – 10:00 PM</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-wrap reveal">
+          <form class="contact-form glass-card" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cName">Your Name</label>
+                <input type="text" id="cName" placeholder="Ravi Kumar" required />
+              </div>
+              <div class="form-group">
+                <label for="cPhone">Phone Number</label>
+                <input type="tel" id="cPhone" placeholder="+91 98765 43210" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Email Address</label>
+              <input type="email" id="cEmail" placeholder="you@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" rows="4" placeholder="Tell us how we can help..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo"><i class="fas fa-futbol"></i> PlayZone</a>
+          <p>Your local sports hub. Rent gear, book games, and find your next playing partner — all in one place.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#equipment">Equipment</a></li>
+            <li><a href="#indoor">Indoor Games</a></li>
+            <li><a href="#partner">Find Partner</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Sports</h4>
+          <ul>
+            <li><a href="#">Cricket</a></li>
+            <li><a href="#">Football</a></li>
+            <li><a href="#">Badminton</a></li>
+            <li><a href="#">Table Tennis</a></li>
+            <li><a href="#">Chess</a></li>
+            <li><a href="#">Snooker</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact Info</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Near City Playground, Bengaluru</p>
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope"></i> hello@playzone.in</p>
+          <p><i class="fas fa-clock"></i> 6:00 AM – 10:00 PM Daily</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 PlayZone. All rights reserved. Built with <i class="fas fa-heart"></i> for sports lovers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== LOGIN MODAL ========== -->
+  <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-overlay" id="loginOverlay"></div>
+    <div class="modal-box">
+      <button class="modal-close" id="closeLogin" aria-label="Close login modal"><i class="fas fa-times"></i></button>
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tabLogin" data-tab="loginForm">Login</button>
+        <button class="modal-tab" id="tabSignup" data-tab="signupForm">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form active" novalidate>
+        <h2 id="loginTitle">Welcome Back <i class="fas fa-hand-wave"></i></h2>
+        <p class="auth-sub">Login to manage your bookings and connect with players.</p>
+
+        <!-- Social login -->
+        <div class="social-auth">
+          <button type="button" class="social-auth-btn" id="googleLogin" aria-label="Continue with Google">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" width="20" height="20" />
+            Continue with Google
+          </button>
+        </div>
+
+        <div class="auth-divider"><span>or login with email</span></div>
+
+        <!-- Supabase auth will be wired here -->
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@email.com" required autocomplete="email" />
+        </div>
+        <div class="form-group password-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password" />
+          <button type="button" class="toggle-pw" aria-label="Toggle password visibility"><i class="fas fa-eye"></i></button>
+        </div>
+        <div class="form-row-inline">
+          <label class="checkbox-label">
+            <input type="checkbox" /> Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+        <p class="auth-switch">Don't have an account? <button type="button" class="link-btn" id="switchToSignup">Sign Up</button></p>
+      </form>
+
+      <!-- Signup Form – Email only (magic link style) -->
+      <form id="signupForm" class="auth-form" novalidate>
+        <h2>Get Started <i class="fas fa-rocket"></i></h2>
+        <p class="auth-sub">Enter your email and we'll send you a sign-up link instantly. No password needed.</p>
+
+        <!-- Social signup options -->
+        <div class="social-auth">
+          <button type="button" class="social-auth-btn" id="googleSignup" aria-label="Continue with Google">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" width="20" height="20" />
+            Continue with Google
+          </button>
+        </div>
+
+        <div class="auth-divider"><span>or sign up with email</span></div>
+
+        <!-- Email only -->
+        <div class="form-group">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" placeholder="you@email.com" required autocomplete="email" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fas fa-paper-plane"></i> Send Sign-Up Link
+        </button>
+
+        <p class="auth-terms">
+          By signing up you agree to our <a href="#" class="forgot-link">Terms</a> &amp; <a href="#" class="forgot-link">Privacy Policy</a>.
+        </p>
+        <p class="auth-switch">Already have an account? <button type="button" class="link-btn" id="switchToLogin">Login</button></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== BOOKING MODAL ========== -->
+  <div id="bookingModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal-overlay" id="bookingOverlay"></div>
+    <div class="modal-box">
+      <button class="modal-close" id="closeBooking" aria-label="Close booking modal"><i class="fas fa-times"></i></button>
+      <div class="booking-header">
+        <div class="booking-icon" id="bookingIcon"><i class="fas fa-calendar-check"></i></div>
+        <div>
+          <h2 id="bookingTitle">Book Now</h2>
+          <p id="bookingSubtitle" class="auth-sub">Reserve your slot instantly</p>
+        </div>
+      </div>
+      <form id="bookingForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookName">Your Name</label>
+            <input type="text" id="bookName" placeholder="Ravi Kumar" required />
+          </div>
+          <div class="form-group">
+            <label for="bookPhone">Phone Number</label>
+            <input type="tel" id="bookPhone" placeholder="+91 98765 43210" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bookDate">Select Date</label>
+          <input type="date" id="bookDate" required />
+        </div>
+        <div class="form-group">
+          <label for="bookSlot">Time Slot</label>
+          <select id="bookSlot" required>
+            <option value="">-- Select Time Slot --</option>
+            <option value="6:00 AM – 7:00 AM">6:00 AM – 7:00 AM</option>
+            <option value="7:00 AM – 8:00 AM">7:00 AM – 8:00 AM</option>
+            <option value="8:00 AM – 9:00 AM">8:00 AM – 9:00 AM</option>
+            <option value="9:00 AM – 10:00 AM">9:00 AM – 10:00 AM</option>
+            <option value="5:00 PM – 6:00 PM">5:00 PM – 6:00 PM</option>
+            <option value="6:00 PM – 7:00 PM">6:00 PM – 7:00 PM</option>
+            <option value="7:00 PM – 8:00 PM">7:00 PM – 8:00 PM</option>
+            <option value="8:00 PM – 9:00 PM">8:00 PM – 9:00 PM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bookNotes">Special Notes (optional)</label>
+          <textarea id="bookNotes" rows="2" placeholder="Any special requirements..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fas fa-check-circle"></i> Confirm Booking
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
